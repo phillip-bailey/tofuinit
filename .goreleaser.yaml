@@ -1,5 +1,7 @@
-# This is an example goreleaser.yaml file with some sane defaults.
-# Make sure to check the documentation at http://goreleaser.com
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+# Make sure to check the documentation at https://goreleaser.com
+version: 2
+
 env:
   - CGO_ENABLED=0
 builds:
@@ -15,7 +17,7 @@ builds:
 archives:
   - id: zip
     name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
-    format: zip
+    formats: [zip]
     files:
       - none*
 
@@ -24,18 +26,33 @@ release:
     owner: p0bailey
     name: tofuinit
 snapshot:
-  name_template: "{{ .Tag }}-dev"
+  version_template: "{{ .Tag }}-dev"
 
 universal_binaries:
   - replace: true
 
-brews:
+homebrew_casks:
   - name: tofuinit
     homepage: https://github.com/p0bailey/tofuinit
+    description: Initialize a new OpenTofu module with a standard structure
+    binaries: [tofuinit]
+    # The binary is not signed or notarized, so without this macOS Gatekeeper
+    # reports it as "damaged". Formulas were never quarantined, so this keeps
+    # behaviour the same for existing users.
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/tofuinit"]
+          end
     repository:
       owner: p0bailey
       name: homebrew-tools
-      token: "{{ .Env.GITHUB_TOKEN }}"
+      # Pushed over SSH with a deploy key that has write access to
+      # homebrew-tools only (GitHub deploy key "tofuinit release (GoReleaser)").
+      git:
+        url: git@github.com:p0bailey/homebrew-tools.git
+        private_key: "{{ .Env.HOMEBREW_TAP_DEPLOY_KEY }}"
     commit_author:
       name: p0bailey
-      email: phillip.albert.bailey.@gmail.com
+      email: 361340227+p0bailey@users.noreply.github.com
