@@ -1,72 +1,52 @@
 # tofuinit
 
-Go Utility for Generating Fully Compliant IaC Modules Scaffolding Code
+A small CLI that creates a new [OpenTofu](https://opentofu.org) module with the standard file layout, so you don't have to set it up by hand each time.
 
-This Golang CLI tool automatically generates the scaffolding for fully compliant IaC modules. It can be used to generate a new IAC module from scratch or to add new components to an existing module.
+## Install
 
-I created this utility because I was frustrated with having to manually set up the module structure each time I needed to write a new Infrastructure as Code (IaC) module.
+With Homebrew (macOS and Linux):
 
-Features
-
-Creates a basic module structure, including files for the module's inputs, outputs, resources, and providers.
-
-    
-# Installation
-
-```
-brew install  p0bailey/homebrew-tools/tofuinit
-brew install tofuinit
+```sh
+brew install phillip-bailey/tools/tofuinit
 ```
 
-# Usage
+Or download a binary for macOS, Linux or Windows from the [releases page](https://github.com/phillip-bailey/tofuinit/releases), or build from source (Go 1.26+):
 
-To use tofuinit, simply run the following command:
-
+```sh
+git clone https://github.com/phillip-bailey/tofuinit && cd tofuinit && make build
 ```
+
+## Usage
+
+```sh
 tofuinit <module_name>
 ```
 
-IaC module structure:
+This creates a new directory named `<module_name>`. It stops with an error if the directory already exists, so existing files are never overwritten.
 
 ```
 mymodule
+├── .gitignore         # ignores .terraform/, state, plans, *.tfvars, lock file
 ├── README.md
 ├── main.tf
-├── outputs.tf
 ├── variables.tf
-├── versions.tf
+├── outputs.tf
+├── versions.tf        # required_version >= 1.6.0 and required_providers
 ├── docs
 │   └── README.md
 ├── examples
 │   └── README.md
 └── tests
-    └── main.tftest.hcl
-```    
-
-Tofuinit menu
-
-```
-Usage: tofuinit <module_name>
-
-tofuinit is a tool for initializing a new IaC module with the specified name.
-
-Options:
-  --help     Display this help menu and exit
-
-Arguments:
-  module_name    The name of the module to be created
+    └── main.tftest.hcl  # a plan-only test, ready for `tofu test`
 ```
 
-    
-    
-# Contributions 
-    
-I accept contributions and pull requests! I am always looking for ways to improve, and I am grateful for the help of the community.
+The generated module passes `tofu fmt`, `tofu validate` and `tofu test` as-is, and stays readable by Terraform.
 
-If you have a contribution or pull request, please feel free to open one on GitHub. I will review your contribution or pull request as soon as possible, and I will merge it if it meets the following criteria:
+## Development
 
-The contribution or pull request is well-written and easy to understand.
-The contribution or pull request adds value to the project.
-The contribution or pull request is well-tested.
+```sh
+make test    # gofmt, then go test
+make build   # builds ./tofuinit
+```
 
-I look forward to your contributions!    
+Contributions are welcome. Please open an issue or pull request on GitHub.
