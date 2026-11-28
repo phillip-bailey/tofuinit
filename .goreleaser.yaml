@@ -23,7 +23,7 @@ archives:
 
 release:
   github:
-    owner: p0bailey
+    owner: phillip-bailey
     name: tofuinit
 snapshot:
   version_template: "{{ .Tag }}-dev"
@@ -33,7 +33,7 @@ universal_binaries:
 
 homebrew_casks:
   - name: tofuinit
-    homepage: https://github.com/p0bailey/tofuinit
+    homepage: https://github.com/phillip-bailey/tofuinit
     description: Initialize a new OpenTofu module with a standard structure
     binaries: [tofuinit]
     # The binary is not signed or notarized, so without this macOS Gatekeeper
@@ -46,13 +46,13 @@ homebrew_casks:
             run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/tofuinit"]
           end
     repository:
-      owner: p0bailey
+      owner: phillip-bailey
       name: homebrew-tools
       # Pushed over SSH with a deploy key that has write access to
       # homebrew-tools only (GitHub deploy key "tofuinit release (GoReleaser)").
       git:
-        url: git@github.com:p0bailey/homebrew-tools.git
+        url: git@github.com:phillip-bailey/homebrew-tools.git
         private_key: "{{ .Env.HOMEBREW_TAP_DEPLOY_KEY }}"
     commit_author:
-      name: p0bailey
-      email: 361340227+p0bailey@users.noreply.github.com
+      name: phillip-bailey
+      email: 225292+phillip-bailey@users.noreply.github.com

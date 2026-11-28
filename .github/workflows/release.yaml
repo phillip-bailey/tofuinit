@@ -44,5 +44,5 @@ jobs:
         env:
           # Built-in, short-lived token scoped to this repo: creates the release.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # SSH deploy key with write access to p0bailey/homebrew-tools only.
+          # SSH deploy key with write access to phillip-bailey/homebrew-tools only.
           HOMEBREW_TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
