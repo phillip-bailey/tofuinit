@@ -69,7 +69,7 @@ func TestMainCreatesModule(t *testing.T) {
 	out, code := runMain(t, dir, "mymodule")
 
 	require.Equal(t, 0, code, out)
-	for _, f := range []string{"main.tf", "variables.tf", "versions.tf", "outputs.tf", "README.md", "tests/main.tftest.hcl", "docs/README.md", "examples/README.md"} {
+	for _, f := range []string{".gitignore", "main.tf", "variables.tf", "versions.tf", "outputs.tf", "README.md", "tests/main.tftest.hcl", "docs/README.md", "examples/README.md"} {
 		assert.FileExists(t, filepath.Join(dir, "mymodule", f))
 	}
 }
